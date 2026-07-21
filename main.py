@@ -30,6 +30,51 @@ for line in sys.stdin:
     graph[start_id].append((end_id, distance))  
     graph[end_id].append((start_id, distance))
 
-#保存した路線情報を確認する
-for station_id, routes in graph.items():
-    print(station_id, routes)
+#現在見つかっている最長距離と経路
+best_distance = float('-inf')
+best_path = []
+
+#current_stationから行ける経路を調べる関数
+def dfs(current_station, visited, current_path, current_distance):
+    global best_distance, best_path
+
+    #現在の距離がこれまでの最長距離より長ければ更新する
+    if current_distance > best_distance:
+        best_distance = current_distance
+        best_path = current_path.copy()
+
+#現在の役からつながっている路線を順番に調べる
+    for next_station, distance in graph[current_station]:
+        
+        #すでに訪問した駅には進まない
+        if next_station in visited:
+            continue
+
+            #次の駅を訪問済みにする経路に追加する
+        visited.add(next_station)
+        current_path.append(next_station)
+            
+            #距離を更新して再帰的に探索する
+        dfs(next_station,
+             visited,
+             current_path,
+             current_distance + distance
+             )
+            
+            #別の経路を調べるため、進む前の状態に戻す
+        current_path.pop()
+        visited.remove(next_station)
+
+#すべての役を視点として捜索する
+for station in graph.keys():
+    visited = set()
+    visited.add(station)
+    dfs(station,
+        visited,
+        [station],
+        0.0
+    )
+
+# 最長経路の駅IDを順番に出力する
+for station_id in best_path:
+    print(station_id)    
