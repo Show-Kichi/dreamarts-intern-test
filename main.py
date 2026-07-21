@@ -30,6 +30,10 @@ for line in sys.stdin:
     graph[start_id].append((end_id, distance))  
     graph[end_id].append((start_id, distance))
 
+
+#駅数が多い一本道でも再帰回数の上限に達しないようにする
+sys.setrecursionlimit(max(1000, len(graph) + 100))
+
 #現在見つかっている最長距離と経路
 best_distance = float('-inf')
 best_path = []
@@ -75,7 +79,7 @@ for station in graph.keys():
         0.0
     )
 
-# 最長経路の駅IDをCRLF区切りで出力する
+#最長経路の駅IDをCRLF区切りで出力する
 if best_path:
     output = "\r\n".join(str(station_id) for station_id in best_path)
     sys.stdout.buffer.write((output + "\r\n").encode("ascii"))
