@@ -21,6 +21,11 @@ Linuxの場合：
 ```bash
 python3 main.py < sample_input.txt
 ```
+## 動作確認環境
+
+- Windows 11
+- WSL2（Ubuntu）
+- Python 3
 
 ## 入力形式
 
