@@ -30,6 +30,6 @@ for line in sys.stdin:
     graph[start_id].append((end_id, distance))  
     graph[end_id].append((start_id, distance))
 
-    #保存した路線情報を確認する
-    for station_id, routes in graph.items():
-        print(station_id, routes)
+#保存した路線情報を確認する
+for station_id, routes in graph.items():
+    print(station_id, routes)
