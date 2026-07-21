@@ -35,7 +35,7 @@ python3 main.py < sample_input.txt
 始点ID, 終点ID, 距離
 ```
 
-出力例の一つ：
+入力例：
 
 ```text
 1, 2, 8.54
@@ -48,6 +48,8 @@ python3 main.py < sample_input.txt
 ## 出力形式
 
 最長経路となる駅IDを、通る順番に1行ずつ出力します。
+
+出力例の一つ：
 
 ```text
 2
