@@ -75,6 +75,7 @@ for station in graph.keys():
         0.0
     )
 
-# 最長経路の駅IDを順番に出力する
-for station_id in best_path:
-    print(station_id)    
+# 最長経路の駅IDをCRLF区切りで出力する
+if best_path:
+    output = "\r\n".join(str(station_id) for station_id in best_path)
+    sys.stdout.buffer.write((output + "\r\n").encode("ascii"))
