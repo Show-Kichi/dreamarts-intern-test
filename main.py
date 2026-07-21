@@ -38,49 +38,52 @@ sys.setrecursionlimit(max(1000, len(graph) + 100))
 best_distance = float('-inf')
 best_path = []
 
-#current_stationから行ける経路を調べる関数
+# current_stationから行ける経路を調べる関数
 def dfs(start_station, current_station, visited, current_path, current_distance):
     global best_distance, best_path
 
-    #現在の距離がこれまでの最長距離より長ければ更新する
+    # 現在の距離がこれまでの最長距離より長ければ更新する
     if current_distance > best_distance:
         best_distance = current_distance
         best_path = current_path.copy()
 
-    #現在の役からつながっている路線を順番に調べる
+    # 現在の駅からつながっている路線を順番に調べる
     for next_station, distance in graph[current_station]:
-        
+
         # 始点に戻れる場合は、そこで経路を終了する
         if next_station == start_station:
             if len(current_path) >= 3:
                 cycle_distance = current_distance + distance
-                
+
                 if cycle_distance > best_distance:
                     best_distance = cycle_distance
                     best_path = current_path.copy() + [start_station]
-                    
-                    continue
-                # 始点以外の訪問済み駅には進まない
-                if next_station in visited:
-                    continue
 
-            #次の駅を訪問済みにする経路に追加する
-            visited.add(next_station)
-            current_path.append(next_station)
-            
-            #距離を更新して再帰的に探索する
-            dfs(
-                start_station,
-                next_station,
-                visited,
-                current_path,
-                current_distance + distance
-                )
-            
-            #別の経路を調べるため、進む前の状態に戻す
-            current_path.pop()
-            visited.remove(next_station)
+            # 始点へ戻った後は、それ以上進まない
+            continue
 
+        # すでに訪問した駅には進まない
+        if next_station in visited:
+            continue
+
+        # 次の駅を訪問済みにして、経路に追加する
+        visited.add(next_station)
+        current_path.append(next_station)
+
+        # 次の駅からさらに探索する
+        dfs(
+            start_station,
+            next_station,
+            visited,
+            current_path,
+            current_distance + distance
+        )
+
+        # 別の経路を調べるため、進む前の状態に戻す
+        current_path.pop()
+        visited.remove(next_station)
+
+        
 #すべての役を視点として捜索する
 for start_station in graph:
     dfs(
